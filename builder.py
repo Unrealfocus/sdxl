@@ -6,7 +6,10 @@ from pathlib import Path
 # Configuration for Sneaky Imagen
 # You can customize these URLs before building the image
 CHECKPOINT_URL = "https://civitai.com/api/download/models/1759168?type=Model&format=SafeTensor&size=full&fp=fp16"
-LORA_URLS = ["https://civitai.com/api/download/models/135867?type=Model&format=SafeTensor"]
+LORA_URLS = [
+    "https://civitai.red/api/download/models/2876634?fileId=2757593",
+    "https://civitai.red/api/download/models/160240?fileId=120561"
+]
 VAE_URL = "https://civitai.com/api/download/models/333245?type=Model&format=SafeTensor"
 
 # Optional: Set a CivitAI token if downloading restricted models
@@ -21,7 +24,7 @@ def download_file(url, output_dir, token=None):
     os.makedirs(output_dir, exist_ok=True)
     
     headers = {}
-    if 'civitai.com' in url and token:
+    if ('civitai.com' in url or 'civitai.red' in url) and token:
         separator = '&' if '?' in url else '?'
         url = f"{url}{separator}token={token}"
 
